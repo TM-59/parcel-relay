@@ -19,6 +19,19 @@ Captured from the real CLI failure/retry smoke on 2026-11-13; its stdout is rend
 
 **Theory handbook**: [docs/theory/](docs/theory/README.md) — 11 statements (couriers, routes, ticks, closures, supervision, results, seed selection and round ownership), each with its rule, assumptions, derivation, code, tests and a figure. `make theory-figs` regenerates the figures and the measured values by playing the real game; `make theory-check` checks the coverage table.
 
+## Play in the browser (no server)
+
+`make web` checks the JavaScript rules (`web/rules.mjs`) against the Elixir game (`web/vectors.json`,
+written by `WEB_VECTORS_WRITE=1 mix run scripts/web_vectors.exs`: every state after each command of 60 runs
+over six seeds, and the result lines; `test/web_vectors_test.exs` keeps the file equal to the module) with
+`node --test`, then copies the page to `dist/`. Open `dist/index.html` through any static file server. Send
+each courier by the safe or short route, advance both one tick, and read the result. In the browser a courier
+is a small record instead of a supervised process; a bridge closure resets it ready, as the supervisor's restart
+does. The owner plays it on a private site behind an owner-only gate, which runs `make web` to build it. The
+terminal game stays as it is.
+
+![The browser version on an iPhone-sized screen](docs/images/web-portrait.png)
+
 ## Install and play
 
 Linux x86-64, no sudo or containers. Install the current stable runtime as checked on 2026-11-06 ([Elixir installation](https://elixir-lang.org/install/)).
