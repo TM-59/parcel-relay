@@ -54,7 +54,7 @@ make check
 make check-style   # mix format, Credo, Dialyzer; Ruff and mypy for scripts/
 ```
 
-`test` runs native unit tests; `check` also drives six real CLI scenarios: victory, repeated failure/retry/next/quit, lateness, quitting during play, and EOF during play and at a result. Each checks that the CLI leaves no live process in its OS process group (Linux). JUnit XML and schema-versioned summary JSON go to ignored `test-results/`. No test contacts a live service. PR CI runs `make check-style` and the unit tests only.
+`test` runs native unit tests; `check` also drives six real CLI scenarios: victory, repeated failure/retry/next/quit, lateness, quitting during play, and EOF during play and at a result. Each checks that the CLI leaves no live process in its OS process group (Linux). JUnit XML and schema-versioned summary JSON go to ignored `test-results/`. No test contacts a live service. PR CI runs `make check-style`, the unit tests and `node --test web/rules.test.mjs` (the browser rules against `web/vectors.json`) only.
 
 M3 is implemented. Terminal accessibility, Windows and macOS execution, long sessions and player enjoyment are unverified.
 
