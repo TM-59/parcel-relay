@@ -18,7 +18,7 @@ jobs:
           node-version: '26'
       - name: node --test web/rules.test.mjs
         run: node --test web/rules.test.mjs
-      - uses: astral-sh/setup-uv@v10.4.0
+      - uses: astral-sh/setup-uv@v10.4.2
         with:
           python-version: '3.14'
       - uses: erlef/setup-beam@v1
