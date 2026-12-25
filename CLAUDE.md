@@ -12,3 +12,7 @@ Keep docs/theory in step with the code: a new rule gets a page section, a figure
 Style: make fmt rewrites; make check-style runs mix format, Credo strict, Ruff (every rule) and mypy strict on scripts/, mix compile --warnings-as-errors and Dialyzer.
 No ignore files, excludes or inline suppressions; fix the code. Ruff leaves out only the side of contradicting pairs: D203/D213, COM812 (formatter) and S603 (S607 needs absolute paths found at run time).
 Story playback controls (#16): there are no story scenes. A pull request that adds a timed one adds skip, 2x fast-forward, 0.5x slow, pause and resume in the same pull request.
+
+## Branches
+
+- Work branch → pull request into `dev` (development and checks) → production only through a pull request from `dev` into `main` (merge commit). `main` is protected: pull request required, no force push, no deletion. Do not push to `main` directly.
