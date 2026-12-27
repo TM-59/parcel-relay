@@ -5,6 +5,7 @@ Keep each milestone small and covered by meaningful tests.
 Run make test and make check locally; never use containers.
 Keep generated test reports, dependencies and secrets out of Git.
 Use only original terminal text and, for the static browser version (web/, #23), original HTML and CSS; no imported art, audio or fonts.
+The words of the browser version live in web/i18n.mjs (English and Japanese); web/i18n.test.mjs compares the how-to-play text with the rules. web/help.js is a shared file: do not edit the copy.
 web/rules.mjs mirrors the rules in JavaScript: change both in the same pull request and regenerate web/vectors.json (WEB_VECTORS_WRITE=1 mix run scripts/web_vectors.exs); test/web_vectors_test.exs and node --test web/rules.test.mjs fail on any drift. The only deployment is that static version, built with make web by the owner's private site behind an owner-only gate.
 Public commits and pull requests must have no generated author trailers.
 Run light unit checks only on pull requests, with paths and concurrency filters.
