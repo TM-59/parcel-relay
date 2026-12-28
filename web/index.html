@@ -12,7 +12,11 @@ html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,sans-serif;
 padding:12px 16px calc(20px + env(safe-area-inset-bottom));touch-action:manipulation}
 main{max-width:640px;margin:0 auto;display:grid;gap:10px}
-h1{font-size:22px;margin:4px 0 0}
+header{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:8px;padding:6px 56px 6px 0;background:var(--bg)}
+h1{font-size:20px;margin:0 auto 0 0;white-space:nowrap}
+header button{min-height:46px;min-width:46px;font:700 15px system-ui,-apple-system,sans-serif;padding:0 12px;white-space:nowrap;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+@media (max-width:420px){header{gap:6px}header button{padding:0 9px}h1{font-size:17px;line-height:1.2;white-space:normal}}
+:root{--tmhelp-bg:#121014;--tmhelp-ink:#f1edf5;--tmhelp-accent:#e8a33d;--tmhelp-line:#352e3d}
 p{margin:0}
 .sub{color:var(--sub);font-size:14px}
 #status{font-size:18px;font-weight:700}
@@ -33,8 +37,8 @@ button:disabled{opacity:.45}
 </head>
 <body>
 <main>
-<h1>Parcel Relay</h1>
-<p class="sub">Deliver four parcels by tick 10 with two couriers. A safe route takes 3 ticks; a short route takes 2, but the bridge closes on two ticks and a courier on the short route then loses its parcel and restarts ready. Send couriers, then advance time for both.</p>
+<header><h1>Parcel Relay</h1><button id="help" type="button">Help</button><button id="lang" type="button"></button></header>
+<p class="sub" id="lead">Deliver four parcels by tick 10 with two couriers. A safe route takes 3 ticks; a short route takes 2, but the bridge closes on two ticks and a courier on the short route then loses its parcel and restarts ready. Send couriers, then advance time for both.</p>
 <p id="status" aria-live="polite"></p>
 <section class="card" id="lanes"></section>
 <div class="row"><button id="c1" type="button">Courier 1: safe</button><button id="c2" type="button">Courier 2: safe</button></div>
@@ -44,6 +48,7 @@ button:disabled{opacity:.45}
 <p id="failures"></p>
 <div class="row"><button id="retry" type="button">Retry this seed</button><button id="next" type="button">Next seed</button></div>
 </main>
+<script src="./help.js"></script>
 <script type="module" src="./app.mjs"></script>
 </body>
 </html>
