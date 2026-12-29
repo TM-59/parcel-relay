@@ -1,10 +1,20 @@
 // Copyright 2026 TM-59
 // The screen of the static browser version: send each courier by a safe or short route, then advance time.
 import { HELP, ICONS, WORDS } from './i18n.mjs'
+import {
+  buttonLabel,
+  hasNew,
+  loadStoredRecords,
+  mountRecords,
+  observeGame,
+  percentOf,
+  saveStoredRecords,
+} from './records.mjs'
 import { act, GOAL, result, start, status, TICKS } from './rules.mjs'
 
 const $ = (id) => document.getElementById(id)
 let game = start(59)
+const records = loadStoredRecords()
 
 // The language: the last choice, else the browser's. Storage can be blocked, then the choice lasts for this visit.
 const KEY = 'parcel-relay-lang'
@@ -28,6 +38,7 @@ $('lang').addEventListener('click', () => setLang(lang === 'ja' ? 'en' : 'ja'))
 
 const send = (command) => {
   game = act(game, command)
+  if (observeGame(records, game)) saveStoredRecords(records)
   render()
 }
 for (const [id, command] of [
@@ -47,6 +58,7 @@ $('next').addEventListener('click', () => {
   render()
 })
 document.addEventListener('keydown', (e) => {
+  if (recordsModal.isOpen()) return
   const map = { 1: 'c1', 2: 'c2', q: 'c1s', w: 'c2s', t: 'tick', ' ': 'tick' }
   if (map[e.key]) {
     $(map[e.key]).click()
@@ -57,6 +69,9 @@ document.addEventListener('keydown', (e) => {
 function render() {
   const w = WORDS[lang]
   document.documentElement.lang = lang
+  document.documentElement.dataset.recordsPct = String(percentOf(records))
+  $('records').textContent = buttonLabel(records, lang)
+  $('records').classList.toggle('has-new', hasNew(records))
   $('lang').textContent = w.other
   for (const id of ['help', 'lead', 'c1', 'c2', 'c1s', 'c2s', 'tick', 'retry', 'next']) $(id).textContent = w[id]
   const st = status(game)
@@ -81,6 +96,16 @@ function render() {
     ? [w.summary(r), ...r.failures.map(w.line)].join('\n')
     : ''
 }
+
+const recordsModal = mountRecords({
+  getRecords: () => records,
+  getLang: () => lang,
+  onViewed: () => {
+    saveStoredRecords(records)
+    render()
+  },
+})
+$('records').addEventListener('click', () => recordsModal.open())
 
 // The how-to-play page (help.js, a shared file copied unchanged). Time passes only when the player advances it,
 // so there is no clock to stop: help.js keeps the keys away from the page while it is open.

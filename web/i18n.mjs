@@ -25,6 +25,7 @@ const lineJa = (text) => {
 export const WORDS = {
   en: {
     help: 'Help',
+    records: 'Records',
     other: '日本語',
     lead: 'Deliver four parcels by tick 10 with two couriers. A safe route takes 3 ticks; a short route takes 2, but the bridge closes on two ticks and a courier on the short route then loses its parcel and restarts ready. Send couriers, then advance time for both.',
     c1: 'Courier 1: safe',
@@ -44,6 +45,7 @@ export const WORDS = {
   },
   ja: {
     help: '遊び方',
+    records: '記録',
     other: 'English',
     lead: '配達員 2 人で、時刻 10 までに荷物を 4 個届ける。安全な道は 3、近道は 2 かかる。橋は 2 回閉まり、その時に近道にいる配達員は荷物を失って待機に戻る。配達員を送り出してから、2 人の時間を進める。',
     c1: '配達員 1: 安全な道',
@@ -145,3 +147,53 @@ export const ICONS = [
   `${bar(8, 2, SAFE)}${bar(24, 1, SHORT)}<path d="M4 8v24" stroke="${INK}" stroke-width="2"/>`,
   `${[12, 26, 40, 54].map((x) => parcel(x, 14)).join('')}<path d="m24 30 6 6 12-12" fill="none" stroke="${SAFE}" stroke-width="4"/>`,
 ]
+
+/** Text for the Records page (web/records.mjs). Locked hints never contain item titles or descriptions. */
+export const RECORDS_TEXT = {
+  en: {
+    title: 'Records',
+    close: 'Close',
+    newLabel: 'NEW',
+    lockedAria: (hint) => `Locked: ${hint}`,
+    shelves: {
+      deliveries: 'Delivery Styles',
+      speed: 'Speed and Timing',
+      mastery: 'Dispatch Mastery',
+    },
+    items: {
+      'deliv.first': { name: 'First Delivery', desc: 'Delivered your first parcel.', hint: 'Bring 1 package to its destination' },
+      'deliv.safe_only': { name: 'Steady Hands', desc: 'Won a round using only safe routes.', hint: 'Finish a round with safe trips only' },
+      'deliv.short_hit': { name: 'Shortcut Runner', desc: 'Delivered a parcel along the short route.', hint: 'Complete a 2-tick trip without a closure' },
+      'deliv.clean': { name: 'Zero Losses', desc: 'Delivered all 4 parcels with none lost.', hint: 'Win a round without losing a single package' },
+      'speed.tick6': { name: 'Right on Time', desc: 'Completed a round by tick 6 or earlier.', hint: 'Deliver all 4 packages by tick 6' },
+      'speed.tick5': { name: 'Express Relay', desc: 'Completed a round by tick 5 or earlier.', hint: 'Deliver all 4 packages by tick 5' },
+      'speed.comeback': { name: 'Bridge Survivor', desc: 'Won a round after losing a parcel to a closure.', hint: 'Win even after losing at least 1 package' },
+      'feat.bridge_loss': { name: 'Bridge Closed', desc: 'Lost a parcel when the bridge closed.', hint: 'Get caught on a 2-tick trip during closure' },
+      'feat.three_seeds': { name: 'Changing Bridges', desc: 'Won rounds across three different seeds.', hint: 'Win on 3 distinct seed numbers' },
+      'feat.mixed': { name: 'Two-Track Dispatch', desc: 'Won using both safe and short deliveries.', hint: 'Combine both route types in one winning round' },
+    },
+  },
+  ja: {
+    title: '記録',
+    close: '閉じる',
+    newLabel: '新',
+    lockedAria: (hint) => `まだ: ${hint}`,
+    shelves: {
+      deliveries: '配達の記録',
+      speed: '速さと粘り',
+      mastery: '運行の熟練',
+    },
+    items: {
+      'deliv.first': { name: '初配達', desc: '初めて荷物を 1 個届けた。', hint: '荷物を 1 つ目的地へ届ける' },
+      'deliv.safe_only': { name: '安全運転', desc: '安全な道だけを使って 4 個届けた。', hint: '3 刻みの道だけで 4 個届け切る' },
+      'deliv.short_hit': { name: '近道成功', desc: '近道で荷物を 1 個届けた。', hint: '2 刻みの道で荷物を 1 個届ける' },
+      'deliv.clean': { name: '無事故完走', desc: '1 個も失わずに 4 個届け切った。', hint: '損失 0 個のまま 4 個届けて勝つ' },
+      'speed.tick6': { name: '定時配達', desc: '時刻 6 以下で 4 個届け切った。', hint: '時刻 6 までに 4 個届けて勝つ' },
+      'speed.tick5': { name: '最速リレー', desc: '時刻 5 以下で 4 個届け切った。', hint: '時刻 5 までに 4 個届けて勝つ' },
+      'speed.comeback': { name: '閉鎖からの立て直し', desc: '荷物を失いながらも 4 個届け切った。', hint: '1 個以上失った回で 4 個届けて勝つ' },
+      'feat.bridge_loss': { name: '橋の閉鎖', desc: '橋が閉まった時に近道の荷物を失った。', hint: '閉鎖の時刻に 2 刻みの道で走る' },
+      'feat.three_seeds': { name: '3 つの橋', desc: '異なる 3 つの番号で勝利した。', hint: '別々の番号で 3 回勝利する' },
+      'feat.mixed': { name: '両道の使い分け', desc: '安全な道と近道の両方で届けて勝った。', hint: '1 回の勝利で両方の道から届ける' },
+    },
+  },
+}
