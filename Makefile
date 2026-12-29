@@ -32,7 +32,7 @@ check-style: lint typecheck
 # vectors, then copy the page into dist/ (the site that serves the game runs `make web`).
 .PHONY: web
 web:
-	node --test web/rules.test.mjs web/i18n.test.mjs
+	node --test web/rules.test.mjs web/i18n.test.mjs web/records.test.mjs
 	rm -rf dist
 	mkdir -p dist
-	cp web/index.html web/app.mjs web/rules.mjs web/i18n.mjs web/help.js dist/
+	cp web/index.html web/app.mjs web/rules.mjs web/i18n.mjs web/records.mjs web/help.js dist/
